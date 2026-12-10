@@ -1,6 +1,5 @@
 package com.stevekung.indicatia.mixin.renderer;
 
-import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -17,11 +16,12 @@ import net.minecraft.client.model.object.banner.BannerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 
 @Mixin(BannerRenderer.class)
-public class MixinBannerRenderer implements EnchantedFoilExtender
+class MixinBannerRenderer implements EnchantedFoilExtender
 {
     @Unique
     private boolean hasFoil;

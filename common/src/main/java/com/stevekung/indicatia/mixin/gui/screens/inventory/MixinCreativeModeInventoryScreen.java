@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 
 @Mixin(CreativeModeInventoryScreen.class)
-public class MixinCreativeModeInventoryScreen
+class MixinCreativeModeInventoryScreen
 {
     @SuppressWarnings("ConstantValue")
     @ModifyExpressionValue(method = "keyPressed", at = @At(value = "INVOKE", target = "net/minecraft/client/KeyMapping.matches(Lnet/minecraft/client/input/KeyEvent;)Z"))

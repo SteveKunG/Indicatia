@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer;
 import net.minecraft.client.renderer.special.ShulkerBoxSpecialRenderer;
 
 @Mixin(ShulkerBoxSpecialRenderer.class)
-public class MixinShulkerBoxSpecialRenderer
+class MixinShulkerBoxSpecialRenderer
 {
     @Shadow
     ShulkerBoxRenderer shulkerBoxRenderer;

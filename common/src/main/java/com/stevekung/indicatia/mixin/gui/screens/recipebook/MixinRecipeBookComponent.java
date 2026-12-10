@@ -14,7 +14,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 
 @Mixin(RecipeBookComponent.class)
-public class MixinRecipeBookComponent
+class MixinRecipeBookComponent
 {
     @Shadow
     EditBox searchBox;

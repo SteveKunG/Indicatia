@@ -18,14 +18,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.level.GameType;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
-
 public class Indicatia
 {
     public static final String MOD_ID = "indicatia";
     public static KeyMapping KEY_ALT_OPEN_CHAT;
-    public static IndicatiaConfig CONFIG;
+    public static final IndicatiaConfig CONFIG = IndicatiaConfig.HANDLER.instance();
 
     public static final boolean isFlashbackLoaded = Platform.isModLoaded("flashback");
     private static final WidgetSprites RELOAD_BUTTON_SPRITES = new WidgetSprites(Identifier.fromNamespaceAndPath(MOD_ID, "widget/reload"), Identifier.fromNamespaceAndPath(MOD_ID, "widget/reload_highlighted"));
@@ -34,12 +31,6 @@ public class Indicatia
     private static final Identifier PHANTOM_INDICATOR_OVERLAY_SPRITE = Indicatia.id("hud/phantom_indicator_overlay");
 
     public static String lastSearchStatic = "";
-
-    public static void initConfig()
-    {
-        AutoConfig.register(IndicatiaConfig.class, GsonConfigSerializer::new);
-        Indicatia.CONFIG = AutoConfig.getConfigHolder(IndicatiaConfig.class).getConfig();
-    }
 
     public static boolean canAddReloadButton(Screen screen)
     {

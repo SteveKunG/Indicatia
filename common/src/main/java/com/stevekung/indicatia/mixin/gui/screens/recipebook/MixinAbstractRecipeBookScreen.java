@@ -16,7 +16,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 
 @Mixin(AbstractRecipeBookScreen.class)
-public class MixinAbstractRecipeBookScreen
+class MixinAbstractRecipeBookScreen
 {
     @Shadow
     @Final
