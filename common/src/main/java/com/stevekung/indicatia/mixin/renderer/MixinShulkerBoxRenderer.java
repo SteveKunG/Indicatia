@@ -1,7 +1,5 @@
 package com.stevekung.indicatia.mixin.renderer;
 
-import net.minecraft.client.resources.model.sprite.SpriteGetter;
-import net.minecraft.client.resources.model.sprite.SpriteId;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,9 +13,11 @@ import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 
 @Mixin(ShulkerBoxRenderer.class)
-public class MixinShulkerBoxRenderer implements EnchantedFoilExtender
+class MixinShulkerBoxRenderer implements EnchantedFoilExtender
 {
     @Unique
     private boolean hasFoil;

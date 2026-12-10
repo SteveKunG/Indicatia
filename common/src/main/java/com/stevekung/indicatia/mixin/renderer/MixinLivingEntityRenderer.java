@@ -14,7 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 @Mixin(LivingEntityRenderer.class)
-public class MixinLivingEntityRenderer
+class MixinLivingEntityRenderer
 {
     @Inject(method = "extractRenderState", at = @At(
             value = "FIELD",

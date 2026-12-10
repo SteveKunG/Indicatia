@@ -1,12 +1,12 @@
 package com.stevekung.indicatia.mixin.accessor;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-
-import net.minecraft.client.renderer.RenderPipelines;
-
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
+
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+
+import net.minecraft.client.renderer.RenderPipelines;
 
 @Mixin(RenderPipelines.class)
 public interface RenderPipelinesAccessor
@@ -18,7 +18,7 @@ public interface RenderPipelinesAccessor
     }
 
     @Accessor("ENTITY_SNIPPET")
-    static RenderPipeline.Snippet getEntitySnippet()
+    static RenderPipeline.Snippet indicatia$getEntitySnippet()
     {
         throw new AssertionError("Implemented via mixin");
     }

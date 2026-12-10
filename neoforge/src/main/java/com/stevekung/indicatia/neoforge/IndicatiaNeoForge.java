@@ -1,10 +1,9 @@
 package com.stevekung.indicatia.neoforge;
 
-import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.stevekung.indicatia.Indicatia;
 import com.stevekung.indicatia.config.IndicatiaConfig;
-import me.shedaniel.autoconfig.AutoConfigClient;
+
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.InBedChatScreen;
@@ -39,15 +38,14 @@ public class IndicatiaNeoForge
             {
                 return false;
             }
-        }, KeyModifier.NONE, InputConstants.Type.KEYBOARD, GLFW.GLFW_KEY_KP_ENTER, KeyMapping.Category.MULTIPLAYER);
+        }, KeyModifier.NONE, InputConstants.Type.KEYBOARD, InputConstants.KEY_NUMPADENTER, KeyMapping.Category.MULTIPLAYER);
     }
 
     public IndicatiaNeoForge()
     {
         ModLoadingContext.get().getActiveContainer().getEventBus().addListener(this::onRegisterKey);
         NeoForge.EVENT_BUS.register(this);
-        Indicatia.initConfig();
-        ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> (_, screen) -> AutoConfigClient.getConfigScreen(IndicatiaConfig.class, screen).get());
+        ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () -> (_, screen) -> IndicatiaConfig.build().generateScreen(screen));
     }
 
     private void onRegisterKey(RegisterKeyMappingsEvent event)

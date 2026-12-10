@@ -2,24 +2,29 @@ apply from: "https://raw.githubusercontent.com/SteveKunG/GradleScripts/refs/head
 
 loom {
     runs.configureEach {
-        properties project.commonProperties
-        vmArgs project.commonVmArgs
-        vmArgs project.hotswapVmArgs
+        systemProperties.putAll(rootProject.commonProperties)
+        jvmArguments.addAll(rootProject.commonVmArgs)
+        jvmArguments.addAll(rootProject.hotswapVmArgs)
     }
 
     runs {
         client {
             if (project.hasProperty("usernameAndUUID")) {
-                programArgs project.usernameAndUUID
+                programArguments.addAll(rootProject.usernameAndUUID)
             }
         }
         server {
-            ideConfigGenerated = false
+            generateRunConfig.set(false)
         }
     }
 }
 
 String fileName = "${archives_base_name}-mc${minecraft_version}"
+List<String> devExcludes = ["architectury.common.json"]
+
+jar {
+    excludes = devExcludes
+}
 
 shadowJar {
     dependsOn jar

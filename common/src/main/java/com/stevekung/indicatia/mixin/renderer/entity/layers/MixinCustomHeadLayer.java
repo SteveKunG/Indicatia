@@ -21,7 +21,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.level.block.SkullBlock;
 
 @Mixin(CustomHeadLayer.class)
-public class MixinCustomHeadLayer
+class MixinCustomHeadLayer
 {
     @Shadow
     @Final

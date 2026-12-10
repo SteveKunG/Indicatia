@@ -8,7 +8,7 @@ import com.stevekung.indicatia.EnchantedFoilExtender;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 @Mixin(LivingEntityRenderState.class)
-public class MixinLivingEntityRenderState implements EnchantedFoilExtender
+class MixinLivingEntityRenderState implements EnchantedFoilExtender
 {
     @Unique
     private boolean hasFoil;

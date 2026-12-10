@@ -14,7 +14,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
 @Mixin(PauseScreen.class)
-public class MixinPauseScreen extends Screen
+class MixinPauseScreen extends Screen
 {
     MixinPauseScreen()
     {

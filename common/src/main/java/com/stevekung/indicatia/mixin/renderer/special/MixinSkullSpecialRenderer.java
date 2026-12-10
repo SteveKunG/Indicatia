@@ -21,7 +21,7 @@ import net.minecraft.client.renderer.special.SkullSpecialRenderer;
 import net.minecraft.world.level.block.SkullBlock;
 
 @Mixin(SkullSpecialRenderer.class)
-public class MixinSkullSpecialRenderer implements SkullSpecialRendererExtender
+class MixinSkullSpecialRenderer implements SkullSpecialRendererExtender
 {
     @Unique
     private SkullBlock.Type kind;
@@ -35,19 +35,19 @@ public class MixinSkullSpecialRenderer implements SkullSpecialRendererExtender
     }
 
     @Override
-    public void setKind(SkullBlock.Type type)
+    public void indicatia$setKind(SkullBlock.Type type)
     {
         this.kind = type;
     }
 
     @Mixin(SkullSpecialRenderer.Unbaked.class)
-    public static class MixinSkullSpecialRenderer_Unbaked
+    static class MixinSkullSpecialRenderer_Unbaked
     {
         @ModifyReturnValue(method = "bake", at = @At(value = "RETURN", ordinal = 1))
         private SkullSpecialRenderer indicatia$storeKind(SkullSpecialRenderer renderer)
         {
             var thisRender = SkullSpecialRenderer.Unbaked.class.cast(this);
-            ((SkullSpecialRendererExtender) renderer).setKind(thisRender.kind());
+            ((SkullSpecialRendererExtender) renderer).indicatia$setKind(thisRender.kind());
             return renderer;
         }
     }

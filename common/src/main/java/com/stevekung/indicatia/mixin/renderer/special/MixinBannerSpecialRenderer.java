@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.special.BannerSpecialRenderer;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 
 @Mixin(BannerSpecialRenderer.class)
-public class MixinBannerSpecialRenderer
+class MixinBannerSpecialRenderer
 {
     @Shadow
     BannerRenderer bannerRenderer;

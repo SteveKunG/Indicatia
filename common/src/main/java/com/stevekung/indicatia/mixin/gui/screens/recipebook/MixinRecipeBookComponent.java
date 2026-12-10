@@ -17,7 +17,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 
 @Mixin(RecipeBookComponent.class)
-public abstract class MixinRecipeBookComponent
+abstract class MixinRecipeBookComponent
 {
     @Shadow
     EditBox searchBox;

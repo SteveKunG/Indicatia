@@ -1,5 +1,7 @@
 package com.stevekung.indicatia;
 
+import org.jspecify.annotations.Nullable;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.stevekung.indicatia.mixin.accessor.SkullBlockRendererAccessor;
 
@@ -10,8 +12,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.world.level.block.SkullBlock;
-
-import org.jspecify.annotations.Nullable;
 
 public class EnchantedSkullRenderer
 {
@@ -36,7 +36,7 @@ public class EnchantedSkullRenderer
 
         if (hasFoil)
         {
-            var texture = SkullBlockRendererAccessor.getSkinByType().get(type);
+            var texture = SkullBlockRendererAccessor.indicatia$getSkinByType().get(type);
             submitNodeCollector.order(1).submitModel(model, modelState, poseStack, type == SkullBlock.Types.DRAGON ? ModRenderTypes.playerAndDragonHeadGlint(texture) : ModRenderTypes.mobSkullGlint(texture), lightCoords, OverlayTexture.NO_OVERLAY, outlineColor);
         }
     }

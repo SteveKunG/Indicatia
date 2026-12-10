@@ -4,9 +4,6 @@ import com.stevekung.indicatia.config.IndicatiaConfig;
 import com.stevekung.indicatia.utils.FlashbackHelper;
 import com.stevekung.indicatia.utils.Platform;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
-
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -25,19 +22,13 @@ public class Indicatia
 {
     public static final String MOD_ID = "indicatia";
     public static KeyMapping KEY_ALT_OPEN_CHAT;
-    public static IndicatiaConfig CONFIG;
+    public static final IndicatiaConfig CONFIG = IndicatiaConfig.HANDLER.instance();
 
     public static final boolean isFlashbackLoaded = Platform.isModLoaded("flashback");
     private static final WidgetSprites RELOAD_BUTTON_SPRITES = new WidgetSprites(Identifier.fromNamespaceAndPath(MOD_ID, "widget/reload"), Identifier.fromNamespaceAndPath(MOD_ID, "widget/reload_highlighted"));
     private static final Component RELOAD_COMPONENT = Component.translatable("menu.reload_resources");
     private static final Identifier PHANTOM_INDICATOR_SPRITE = Indicatia.id("hud/phantom_indicator");
     private static final Identifier PHANTOM_INDICATOR_OVERLAY_SPRITE = Indicatia.id("hud/phantom_indicator_overlay");
-
-    public static void initConfig()
-    {
-        AutoConfig.register(IndicatiaConfig.class, GsonConfigSerializer::new);
-        Indicatia.CONFIG = AutoConfig.getConfigHolder(IndicatiaConfig.class).getConfig();
-    }
 
     public static boolean canAddReloadButton(Screen screen)
     {

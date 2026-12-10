@@ -1,6 +1,5 @@
 package com.stevekung.indicatia.mixin.renderer.special;
 
-import net.minecraft.util.Unit;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,9 +14,10 @@ import net.minecraft.client.model.object.statue.CopperGolemStatueModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.special.CopperGolemStatueSpecialRenderer;
+import net.minecraft.util.Unit;
 
 @Mixin(CopperGolemStatueSpecialRenderer.class)
-public class MixinCopperGolemStatueSpecialRenderer
+class MixinCopperGolemStatueSpecialRenderer
 {
     @Shadow
     @Final

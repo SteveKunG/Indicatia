@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
 @Mixin(SkullBlockRenderer.class)
-public class MixinSkullBlockRenderer
+class MixinSkullBlockRenderer
 {
     @WrapOperation(method = "getSkullRenderType", at = @At(
             value = "INVOKE",

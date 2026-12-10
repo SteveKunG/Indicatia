@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.special.DecoratedPotSpecialRenderer;
 import net.minecraft.world.level.block.entity.PotDecorations;
 
 @Mixin(DecoratedPotSpecialRenderer.class)
-public class MixinDecoratedPotSpecialRenderer
+class MixinDecoratedPotSpecialRenderer
 {
     @Shadow
     DecoratedPotRenderer decoratedPotRenderer;

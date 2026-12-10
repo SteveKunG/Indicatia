@@ -1,12 +1,11 @@
 package com.stevekung.indicatia.fabric;
 
-import org.lwjgl.sdl.SDLScancode;
-
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.stevekung.indicatia.Indicatia;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.KeyMapping;
@@ -17,13 +16,12 @@ public class IndicatiaFabric implements ClientModInitializer
 {
     static
     {
-        Indicatia.KEY_ALT_OPEN_CHAT = new KeyMapping("key.alt_open_chat", InputConstants.Type.KEYBOARD, SDLScancode.SDL_SCANCODE_KP_ENTER, KeyMapping.Category.MULTIPLAYER);
+        Indicatia.KEY_ALT_OPEN_CHAT = new KeyMapping("key.alt_open_chat", InputConstants.Type.KEYBOARD, InputConstants.KEY_NUMPADENTER, KeyMapping.Category.MULTIPLAYER);
     }
 
     @Override
     public void onInitializeClient()
     {
-        Indicatia.initConfig();
         KeyMappingHelper.registerKeyMapping(Indicatia.KEY_ALT_OPEN_CHAT);
         ScreenEvents.AFTER_INIT.register((minecraft, screen, _, _) ->
         {

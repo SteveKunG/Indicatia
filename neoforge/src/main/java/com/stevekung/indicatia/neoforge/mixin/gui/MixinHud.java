@@ -1,7 +1,5 @@
 package com.stevekung.indicatia.neoforge.mixin.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,10 +13,12 @@ import com.stevekung.indicatia.utils.RenderUtils;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.world.effect.MobEffectInstance;
 
 @Mixin(Hud.class)
-public class MixinHud
+class MixinHud
 {
     @Shadow
     @Final
