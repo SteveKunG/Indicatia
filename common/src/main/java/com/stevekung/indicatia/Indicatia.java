@@ -25,7 +25,7 @@ public class Indicatia
     public static final IndicatiaConfig CONFIG = IndicatiaConfig.HANDLER.instance();
 
     public static final boolean isFlashbackLoaded = Platform.isModLoaded("flashback");
-    private static final WidgetSprites RELOAD_BUTTON_SPRITES = new WidgetSprites(Identifier.fromNamespaceAndPath(MOD_ID, "widget/reload"), Identifier.fromNamespaceAndPath(MOD_ID, "widget/reload_highlighted"));
+    private static final WidgetSprites RELOAD_BUTTON_SPRITES = new WidgetSprites(id("widget/reload"), id("widget/reload_highlighted"));
     private static final Component RELOAD_COMPONENT = Component.translatable("menu.reload_resources");
     private static final Identifier PHANTOM_INDICATOR_SPRITE = Indicatia.id("hud/phantom_indicator");
     private static final Identifier PHANTOM_INDICATOR_OVERLAY_SPRITE = Indicatia.id("hud/phantom_indicator_overlay");
