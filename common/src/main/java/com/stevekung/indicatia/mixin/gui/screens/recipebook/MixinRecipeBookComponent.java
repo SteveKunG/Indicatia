@@ -19,12 +19,16 @@ class MixinRecipeBookComponent
     @Shadow
     EditBox searchBox;
 
+    @Shadow
+    String lastSearch;
+
     @Inject(method = "initVisuals", at = @At(value = "INVOKE", target = "net/minecraft/client/gui/components/EditBox.setValue(Ljava/lang/String;)V", shift = At.Shift.AFTER))
     private void indicatia$initStaticLastSearch(CallbackInfo info)
     {
         if (Indicatia.CONFIG.saveLastSearchInRecipeBook)
         {
             this.searchBox.setValue(Indicatia.lastSearchStatic);
+            this.lastSearch = Indicatia.lastSearchStatic;
         }
     }
 

@@ -6,6 +6,7 @@
   "client": [
     "accessor.EntityRenderPipelineVariantAccessor",
     "accessor.RecipeBookComponentAccessor",
+    "accessor.RenderPipelinesAccessor",
     "accessor.RenderTypeAccessor",
     "accessor.SkullBlockRendererAccessor",
 
@@ -13,6 +14,7 @@
     "gui.screens.inventory.MixinCreativeModeInventoryScreen",
     "gui.screens.recipebook.MixinAbstractRecipeBookScreen",
     "gui.screens.recipebook.MixinRecipeBookComponent",
+    "gui.screens.MixinPackSelectionScreen",
     "gui.screens.MixinPauseScreen",
 
     "renderer.entity.layers.MixinCustomHeadLayer",
@@ -31,8 +33,7 @@
     "renderer.MixinDecoratedPotRenderer",
     "renderer.MixinLivingEntityRenderer",
     "renderer.MixinLivingEntityRenderState",
-    "renderer.MixinShulkerBoxRenderer",
-    "renderer.MixinSkullBlockRenderer"
+    "renderer.MixinShulkerBoxRenderer"
   ],
   "injectors": {
     "defaultRequire": 1
