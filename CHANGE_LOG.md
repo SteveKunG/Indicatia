@@ -5,3 +5,5 @@
 * Fixed enchantment glint on Conduit being barely visible
 * Fixed wrong potion duration mixin injection point
 * Fixed Reload Resources button being duplicated or misplaced when resizing the window
+* Fixed last search for Recipe Book cannot clear text when right click
+* Fixed Recipe Book search box staying focused after selecting a recipe
