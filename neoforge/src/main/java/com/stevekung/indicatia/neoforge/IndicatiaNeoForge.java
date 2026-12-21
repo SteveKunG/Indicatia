@@ -58,11 +58,6 @@ public class IndicatiaNeoForge
     {
         var screen = event.getScreen();
 
-        if (Indicatia.canAddReloadButton(screen))
-        {
-            event.addListener(Indicatia.getReloadResourcesButton(screen, screen.getMinecraft()));
-        }
-
         if (Indicatia.CONFIG.phantomIndicator && screen instanceof InBedChatScreen)
         {
             screen.getMinecraft().getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
