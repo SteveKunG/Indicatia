@@ -26,6 +26,13 @@ class MixinAbstractRecipeBookScreen
     private boolean indicatia$rightClickClearText(boolean original, MouseButtonEvent mouseButtonEvent, boolean doubleClicked)
     {
         var searchBox = ((RecipeBookComponentAccessor) this.recipeBookComponent).indicatia$getSearchBox();
+
+        // The search box is not created until the recipe book is opened, and it keeps its old position after closing
+        if (searchBox == null || !this.recipeBookComponent.isVisible())
+        {
+            return original;
+        }
+
         var inBox = mouseButtonEvent.x() >= searchBox.getX() && mouseButtonEvent.x() < searchBox.getX() + searchBox.getWidth() && mouseButtonEvent.y() >= searchBox.getY() && mouseButtonEvent.y() < searchBox.getY() + searchBox.getHeight();
 
         if (Indicatia.CONFIG.saveLastSearchInRecipeBook && !searchBox.getValue().isEmpty() && inBox && mouseButtonEvent.isRightMouse())

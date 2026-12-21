@@ -7,11 +7,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.stevekung.indicatia.Indicatia;
 
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
+import net.minecraft.client.input.MouseButtonEvent;
 
 @Mixin(RecipeBookComponent.class)
 class MixinRecipeBookComponent
@@ -39,5 +41,18 @@ class MixinRecipeBookComponent
         {
             Indicatia.lastSearchStatic = searchText;
         }
+    }
+
+    @ModifyExpressionValue(method = "mouseClicked", at = @At(value = "INVOKE", target = "net/minecraft/client/gui/components/AbstractContainerWidget.mouseClicked(Lnet/minecraft/client/input/MouseButtonEvent;Z)Z"))
+    private boolean indicatia$unfocusOnEmptyAreaClicked(boolean original, MouseButtonEvent mouseButtonEvent, boolean doubleClicked)
+    {
+        var recipeBook = RecipeBookComponent.class.cast(this);
+
+        // Right-clicking the search box is not handled by vanilla either, so keep it focused after clearing the text
+        if (Indicatia.CONFIG.saveLastSearchInRecipeBook && !original && this.searchBox.isFocused() && recipeBook.isMouseOver(mouseButtonEvent.x(), mouseButtonEvent.y()) && !this.searchBox.isMouseOver(mouseButtonEvent.x(), mouseButtonEvent.y()))
+        {
+            recipeBook.setFocused(false);
+        }
+        return original;
     }
 }
