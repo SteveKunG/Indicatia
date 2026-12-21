@@ -13,36 +13,24 @@ import net.minecraft.util.Util;
 
 public class ModRenderTypes
 {
-    private static final Function<Identifier, RenderType> MOB_SKULL_GLINT = Util.memoize(texture ->
+    private static final Function<Identifier, RenderType> SKULL_GLINT = Util.memoize(texture ->
     {
-        var state = RenderSetup.builder(ModRenderPipelines.MOB_SKULL_GLINT)
-                            .withTexture("Sampler0", texture)
-                            .withTexture("Sampler1", texture)
-                            .withTexture("GlintSampler", ItemFeatureRenderer.ENCHANTED_GLINT_ITEM)
-                            .setTextureTransform(TextureTransform.ENTITY_GLINT_TEXTURING)
-                            .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
-                            .createRenderSetup();
-        return RenderTypeAccessor.callCreate("mob_skull_glint", state);
-    });
-
-    private static final Function<Identifier, RenderType> PLAYER_AND_DRAGON_HEAD_GLINT = Util.memoize(texture ->
-    {
-        var state = RenderSetup.builder(ModRenderPipelines.PLAYER_AND_DRAGON_HEAD_GLINT)
+        var state = RenderSetup.builder(ModRenderPipelines.SKULL_GLINT)
+                          .setOitPipelines(ModRenderPipelines.OIT_SKULL_GLINT)
                           .withTexture("Sampler0", texture)
                           .withTexture("GlintSampler", ItemFeatureRenderer.ENCHANTED_GLINT_ITEM)
                           .setTextureTransform(TextureTransform.ENTITY_GLINT_TEXTURING)
+                          .useLightmap()
+                          .useOverlay()
+                          .affectsCrumbling()
+                          .sortOnUpload()
                           .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                           .createRenderSetup();
-        return RenderTypeAccessor.callCreate("player_and_dragon_head_glint", state);
+        return RenderTypeAccessor.callCreate("skull_glint", state);
     });
 
-    public static RenderType mobSkullGlint(Identifier texture)
+    public static RenderType skullGlint(Identifier texture)
     {
-        return MOB_SKULL_GLINT.apply(texture);
-    }
-
-    public static RenderType playerAndDragonHeadGlint(Identifier texture)
-    {
-        return PLAYER_AND_DRAGON_HEAD_GLINT.apply(texture);
+        return SKULL_GLINT.apply(texture);
     }
 }
