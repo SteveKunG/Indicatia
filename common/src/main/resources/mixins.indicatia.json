@@ -10,6 +10,7 @@
     "accessor.SkullBlockRendererAccessor",
 
     "gui.MixinGui",
+    "gui.MixinHud",
     "gui.screens.inventory.MixinCreativeModeInventoryScreen",
     "gui.screens.recipebook.MixinAbstractRecipeBookScreen",
     "gui.screens.recipebook.MixinRecipeBookComponent",
