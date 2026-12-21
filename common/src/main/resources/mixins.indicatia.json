@@ -4,7 +4,6 @@
   "compatibilityLevel": "JAVA_25",
   "package": "com.stevekung.indicatia.mixin",
   "client": [
-    "accessor.EntityRenderPipelineVariantAccessor",
     "accessor.RecipeBookComponentAccessor",
     "accessor.RenderPipelinesAccessor",
     "accessor.RenderTypeAccessor",
