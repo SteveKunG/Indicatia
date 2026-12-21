@@ -29,7 +29,8 @@ class MixinConduitSpecialRenderer
 
         if (Indicatia.CONFIG.enableEnchantedRenderingOnAllBlockEntities && hasFoil)
         {
-            submitNodeCollector.order(1).submitModelPart(modelPart, poseStack, RenderTypes.patternedShieldGlint(), lightCoords, overlayCoords, uvMapping, tintedColor, outlineColor);
+            // Render glint using the full texture coordinates, so its size does not depend on the texture atlas
+            submitNodeCollector.order(1).submitModelPart(modelPart, poseStack, RenderTypes.patternedShieldGlint(), lightCoords, overlayCoords, null, tintedColor, outlineColor);
         }
     }
 }

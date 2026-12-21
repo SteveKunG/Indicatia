@@ -29,8 +29,7 @@
     "renderer.MixinDecoratedPotRenderer",
     "renderer.MixinLivingEntityRenderer",
     "renderer.MixinLivingEntityRenderState",
-    "renderer.MixinShulkerBoxRenderer",
-    "renderer.MixinSkullBlockRenderer"
+    "renderer.MixinShulkerBoxRenderer"
   ],
   "injectors": {
     "defaultRequire": 1

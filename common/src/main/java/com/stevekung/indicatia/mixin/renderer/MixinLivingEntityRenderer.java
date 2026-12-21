@@ -22,10 +22,7 @@ class MixinLivingEntityRenderer
             ordinal = 0))
     private void indicatia$extractHeadGlintState(LivingEntity livingEntity, LivingEntityRenderState livingEntityRenderState, float partialTicks, CallbackInfo info, @Local ItemStack itemStack)
     {
-        if (Indicatia.CONFIG.enableEnchantedRenderingOnAllBlockEntities)
-        {
-            livingEntityRenderState.indicatia$setFoil(itemStack.hasFoil());
-        }
+        livingEntityRenderState.indicatia$setFoil(Indicatia.CONFIG.enableEnchantedRenderingOnSkulls && itemStack.hasFoil());
     }
 
     @Inject(method = "extractRenderState", at = @At(
@@ -34,9 +31,6 @@ class MixinLivingEntityRenderer
             ordinal = 1))
     private void indicatia$clearHeadGlintState(LivingEntity livingEntity, LivingEntityRenderState livingEntityRenderState, float partialTicks, CallbackInfo info)
     {
-        if (Indicatia.CONFIG.enableEnchantedRenderingOnAllBlockEntities)
-        {
-            livingEntityRenderState.indicatia$setFoil(false);
-        }
+        livingEntityRenderState.indicatia$setFoil(false);
     }
 }
