@@ -60,18 +60,13 @@ public class IndicatiaNeoForge
 
         if (Indicatia.CONFIG.phantomIndicator && screen instanceof InBedChatScreen)
         {
-            screen.getMinecraft().getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
+            Indicatia.requestStats(Minecraft.getInstance());
         }
     }
 
     @SubscribeEvent
-    public void initScreen(ClientTickEvent.Pre event)
+    public void onClientTick(ClientTickEvent.Pre event)
     {
-        var minecraft = Minecraft.getInstance();
-
-        if (Indicatia.CONFIG.phantomIndicator && minecraft.player != null && minecraft.player.tickCount % 1200 == 0)
-        {
-            minecraft.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
-        }
+        Indicatia.tickPhantomIndicator(Minecraft.getInstance());
     }
 }

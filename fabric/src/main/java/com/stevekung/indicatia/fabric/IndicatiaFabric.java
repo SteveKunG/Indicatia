@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.InBedChatScreen;
-import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 
 public class IndicatiaFabric implements ClientModInitializer
 {
@@ -26,15 +25,9 @@ public class IndicatiaFabric implements ClientModInitializer
         {
             if (Indicatia.CONFIG.phantomIndicator && screen instanceof InBedChatScreen)
             {
-                ScreenEvents.remove(screen).register(_ -> minecraft.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS)));
+                ScreenEvents.remove(screen).register(_ -> Indicatia.requestStats(minecraft));
             }
         });
-        ClientTickEvents.START_CLIENT_TICK.register(minecraft ->
-        {
-            if (Indicatia.CONFIG.phantomIndicator && minecraft.player != null && minecraft.player.tickCount % 1200 == 0)
-            {
-                minecraft.getConnection().send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
-            }
-        });
+        ClientTickEvents.START_CLIENT_TICK.register(Indicatia::tickPhantomIndicator);
     }
 }
