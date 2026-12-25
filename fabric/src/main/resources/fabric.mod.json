@@ -46,9 +46,6 @@
       "net/minecraft/client/renderer/blockentity/DecoratedPotRenderer": [
         "com/stevekung/indicatia/EnchantedFoilExtender"
       ],
-      "net/minecraft/client/renderer/blockentity/BedRenderer": [
-        "com/stevekung/indicatia/EnchantedFoilExtender"
-      ],
       "net/minecraft/client/renderer/blockentity/ShulkerBoxRenderer": [
         "com/stevekung/indicatia/EnchantedFoilExtender"
       ],
