@@ -7,7 +7,7 @@ import com.stevekung.indicatia.config.IndicatiaConfig;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.InBedChatScreen;
-import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
@@ -20,7 +20,7 @@ import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.common.NeoForge;
 
-@Mod(Indicatia.MOD_ID)
+@Mod(value = Indicatia.MOD_ID, dist = Dist.CLIENT)
 public class IndicatiaNeoForge
 {
     static

@@ -20,6 +20,7 @@ public class FlashbackHelper
     private static MethodHandle GET_SPECTATING_PLAYER;
     private static VarHandle REPLAY_VISUALS;
     private static VarHandle SHOW_HOTBAR;
+    private static boolean available;
 
     static
     {
@@ -45,18 +46,18 @@ public class FlashbackHelper
 
                 // static method Flashback.getSpectatingPlayer()
                 GET_SPECTATING_PLAYER = lookup.findStatic(flashbackClazz, "getSpectatingPlayer", MethodType.methodType(AbstractClientPlayer.class));
+                available = true;
             }
-            catch (Exception e)
+            catch (Exception | LinkageError e)
             {
-                LOGGER.error("Couldn't initialize Flashback compatibility", e);
-                throw new RuntimeException(e);
+                LOGGER.error("Couldn't initialize Flashback compatibility, it will be disabled", e);
             }
         }
     }
 
     public static boolean isShowHotbar()
     {
-        if (!Indicatia.isFlashbackLoaded)
+        if (!available)
         {
             return false;
         }
@@ -85,7 +86,8 @@ public class FlashbackHelper
         }
         catch (Throwable e)
         {
-            LOGGER.error("Failed to read showHotbar from Flashback", e);
+            available = false;
+            LOGGER.error("Failed to read showHotbar from Flashback, compatibility will be disabled", e);
             return false;
         }
     }
