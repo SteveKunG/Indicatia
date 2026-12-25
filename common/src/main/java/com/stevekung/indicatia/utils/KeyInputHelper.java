@@ -1,10 +1,10 @@
-package com.stevekung.indicatia.utils.fabric;
+package com.stevekung.indicatia.utils;
 
 import com.stevekung.indicatia.Indicatia;
 
 import net.minecraft.client.input.KeyEvent;
 
-public class PlatformKeyInputImpl
+public class KeyInputHelper
 {
     public static boolean isAltChatEnabled()
     {

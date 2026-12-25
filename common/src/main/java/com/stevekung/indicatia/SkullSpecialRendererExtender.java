@@ -1,10 +1,10 @@
 package com.stevekung.indicatia;
 
-import net.minecraft.world.level.block.SkullBlock;
+import net.minecraft.resources.Identifier;
 
 public interface SkullSpecialRendererExtender
 {
-    default void indicatia$setKind(SkullBlock.Type type)
+    default void indicatia$setTexture(Identifier texture)
     {
         throw new AssertionError("Implemented via mixin");
     }

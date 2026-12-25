@@ -14,9 +14,9 @@ import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.level.GameType;
 
 public class Indicatia
 {
@@ -50,9 +50,27 @@ public class Indicatia
         imageButton.setPosition(screen.width / 2 + 155, screen.height - 26);
     }
 
+    public static void tickPhantomIndicator(Minecraft minecraft)
+    {
+        if (Indicatia.CONFIG.phantomIndicator && !minecraft.isPaused() && minecraft.player != null && minecraft.player.tickCount % 1200 == 0)
+        {
+            Indicatia.requestStats(minecraft);
+        }
+    }
+
+    public static void requestStats(Minecraft minecraft)
+    {
+        var connection = minecraft.getConnection();
+
+        if (connection != null)
+        {
+            connection.send(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.REQUEST_STATS));
+        }
+    }
+
     public static void renderPhantomIndicator(GuiGraphicsExtractor guiGraphics, Minecraft minecraft)
     {
-        if (Indicatia.CONFIG.phantomIndicator && (FlashbackHelper.isShowHotbar() || minecraft.gameMode.getPlayerMode() == GameType.SURVIVAL))
+        if (Indicatia.CONFIG.phantomIndicator && (FlashbackHelper.isShowHotbar() || minecraft.gameMode.canHurtPlayer()))
         {
             var width = guiGraphics.guiWidth() / 2;
             var timeSinceRest = minecraft.player.getStats().getValue(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
