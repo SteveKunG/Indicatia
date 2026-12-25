@@ -12,7 +12,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.stevekung.indicatia.Indicatia;
-import com.stevekung.indicatia.utils.PlatformKeyInput;
+import com.stevekung.indicatia.utils.KeyInputHelper;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.input.KeyEvent;
@@ -80,10 +80,9 @@ abstract class MixinRecipeBookComponent
         }
     }
 
-    @SuppressWarnings("ConstantValue")
     @ModifyExpressionValue(method = "keyPressed", at = @At(value = "INVOKE", target = "net/minecraft/client/KeyMapping.matches(Lnet/minecraft/client/input/KeyEvent;)Z"))
     private boolean indicatia$addAltChatKey(boolean original, KeyEvent keyEvent)
     {
-        return original || PlatformKeyInput.isAltChatMatches(keyEvent);
+        return original || KeyInputHelper.isAltChatMatches(keyEvent);
     }
 }
